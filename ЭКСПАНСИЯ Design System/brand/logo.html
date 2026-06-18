@@ -1,0 +1,76 @@
+<!-- @dsCard group="Brand" viewport="700x430" name="Логотип — словознак" subtitle="ЭКСПАНСИЯ / EXPANSIA AI · светлый и тёмный" -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-display);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+  .wm {
+    font-weight: var(--w-black);
+    letter-spacing: var(--ls-tighter);
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--ink-900);
+  }
+  /* doubled penultimate letter: tight orange echo = layered "ИИ" */
+  .ii { position: relative; margin-left: 0.34em; z-index: 1; }
+  .ii::before {
+    content: attr(data-ch);
+    position: absolute; left: -0.34em; top: -0.05em;
+    color: var(--orange-500); z-index: -1;
+  }
+  /* latin: mirror device — symmetric "IA" tail reflects into "AI" */
+  .refl { display: inline-block; transform: scaleX(-1); color: var(--orange-500); }
+  .axis { display: inline-block; width: 0.06em; min-width: 2px; align-self: stretch; background: var(--orange-500); margin: 0 0.17em; }
+
+  .row { display: flex; align-items: stretch; gap: 28px; flex-wrap: wrap; }
+  .panel {
+    flex: 1; min-width: 240px;
+    padding: 34px 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: var(--bw-bold) solid var(--ink-900);
+  }
+  .panel.dark { background: var(--ink-900); }
+  /* FIX: whole wordmark turns paper-white on dark, echo stays orange */
+  .panel.dark .wm { color: var(--paper-50); }
+  .panel.paper { background: var(--paper-50); }
+
+  .lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-500); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="lab">Основной знак · кириллица</div>
+    <div class="wm" style="font-size: 60px;">ЭКСПАНС<span class="ii" data-ch="И">И</span>Я</div>
+  </div>
+
+  <div class="row">
+    <div style="flex:1;min-width:240px">
+      <div class="lab">На светлом</div>
+      <div class="panel paper"><div class="wm" style="font-size: 34px;">ЭКСПАНС<span class="ii" data-ch="И">И</span>Я</div></div>
+    </div>
+    <div style="flex:1;min-width:240px">
+      <div class="lab">На тёмном</div>
+      <div class="panel dark"><div class="wm" style="font-size: 34px;">ЭКСПАНС<span class="ii" data-ch="И">И</span>Я</div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lab">Латиница · симметричный хвост «IA» отражается в «AI»</div>
+    <div class="wm" style="font-size: 46px;">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></div>
+  </div>
+</body>
+</html>

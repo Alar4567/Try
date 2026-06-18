@@ -1,0 +1,43 @@
+/* ============================================================
+   ЭКСПАНСИЯ — Effects: radii, borders, shadows, motion
+   Brutalism: corners are near-square; depth comes from HARD offset
+   shadows (no blur) and solid hairlines — not soft diffuse glows.
+   ============================================================ */
+
+:root {
+  /* ---- Radii (minimal — brutalist square-ish) ---- */
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;     /* default control radius */
+  --radius-lg: 8px;
+  --radius-pill: 999px; /* used rarely, for status dots / avatars */
+
+  /* ---- Border widths ---- */
+  --bw-hair: 1px;   /* @kind other */
+  --bw-solid: 1.5px; /* @kind other */
+  --bw-bold: 2px;       /* brutalist emphasis frame @kind other */
+  --bw-heavy: 3px;   /* @kind other */
+
+  /* ---- HARD shadows (offset, zero blur) — the signature depth ---- */
+  --shadow-hard-sm: 3px 3px 0 0 var(--ink-900);
+  --shadow-hard-md: 5px 5px 0 0 var(--ink-900);
+  --shadow-hard-lg: 8px 8px 0 0 var(--ink-900);
+  --shadow-hard-accent: 5px 5px 0 0 var(--orange-500);
+
+  /* ---- Soft shadows (sparingly — raised cards on paper) ---- */
+  --shadow-soft-sm: 0 1px 2px rgba(11,11,12,0.08);
+  --shadow-soft-md: 0 6px 24px -8px rgba(11,11,12,0.18);
+
+  /* ---- Motion: precise, mechanical. No bounce. ---- */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);     /* @kind other */
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1); /* @kind other */
+  --dur-fast: 120ms;  /* @kind other */
+  --dur-base: 180ms;  /* @kind other */
+  --dur-slow: 320ms;  /* @kind other */
+
+  /* ---- Z-index ---- */
+  --z-base: 1;       /* @kind other */
+  --z-sticky: 100;   /* @kind other */
+  --z-overlay: 1000; /* @kind other */
+  --z-toast: 1100;   /* @kind other */
+}

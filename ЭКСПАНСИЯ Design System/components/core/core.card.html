@@ -1,0 +1,73 @@
+<!-- @dsCard group="Components" viewport="700x440" name="Core — кнопки, поля, бейджи" subtitle="Button · Input · Badge · Card · Switch · Checkbox" -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper-100);font-family:var(--font-sans);padding:26px 30px;color:var(--ink-900)}
+  .grid{display:flex;flex-direction:column;gap:24px}
+  .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sec{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-500);margin-bottom:10px}
+  .block{display:flex;flex-direction:column}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel" data-presets="react">
+  const { Button, Input, Badge, Card, Switch, Checkbox, MonoLabel } = window.DesignSystem_952502;
+  function Demo() {
+    return (
+      <div className="grid">
+        <div className="block">
+          <div className="sec">Buttons</div>
+          <div className="row">
+            <Button variant="accent">Запросить доступ</Button>
+            <Button variant="primary">Подробнее</Button>
+            <Button variant="secondary">Документация</Button>
+            <Button variant="ghost">Отмена</Button>
+            <Button variant="accent" size="sm">SM</Button>
+            <Button variant="primary" disabled>Disabled</Button>
+          </div>
+        </div>
+        <div className="block">
+          <div className="sec">Badges</div>
+          <div className="row">
+            <MonoLabel>Исследовательская программа</MonoLabel>
+            <Badge variant="accent">Frontier</Badge>
+            <Badge variant="solid">AGI</Badge>
+            <Badge variant="success" dot>Active</Badge>
+            <Badge variant="info">Embodied</Badge>
+            <Badge>Research</Badge>
+          </div>
+        </div>
+        <div className="cols">
+          <div className="block">
+            <div className="sec">Inputs</div>
+            <div style={{display:'flex',flexDirection:'column',gap:14}}>
+              <Input label="Рабочая почта" placeholder="you@company.com" />
+              <Input label="Токен" invalid hint="Неверный формат" defaultValue="xxx-001" />
+            </div>
+          </div>
+          <div className="block">
+            <div className="sec">Controls + Card</div>
+            <Card variant="hard" style={{display:'flex',flexDirection:'column',gap:12}}>
+              <Switch label="Телеметрия" defaultChecked />
+              <Checkbox label="Согласен с условиями" defaultChecked />
+              <Checkbox label="Подписка на отчёты" />
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

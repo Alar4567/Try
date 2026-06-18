@@ -1,0 +1,171 @@
+/* ============================================================
+   ЭКСПАНСИЯ — Core component styles
+   Thin JSX wrappers apply these classes. Brutalist: hard borders,
+   square-ish radii, hard-offset shadows that collapse on press.
+   ============================================================ */
+
+/* ---------- Button ---------- */
+.exp-btn {
+  font-family: var(--font-display);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--ls-tight);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--bw-bold) solid var(--ink-900);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+  user-select: none;
+}
+.exp-btn:focus-visible { outline: var(--bw-bold) solid var(--focus-ring); outline-offset: 2px; }
+
+/* sizes */
+.exp-btn--sm { font-size: var(--fs-body-sm); padding: 6px 14px; }
+.exp-btn--md { font-size: var(--fs-body); padding: 10px 20px; }
+.exp-btn--lg { font-size: var(--fs-body-lg); padding: 14px 28px; }
+
+/* accent — the energetic primary CTA, with collapsing hard shadow */
+.exp-btn--accent {
+  background: var(--orange-500);
+  color: var(--ink-900);
+  box-shadow: var(--shadow-hard-sm);
+}
+.exp-btn--accent:hover { background: var(--orange-400); }
+.exp-btn--accent:active { transform: translate(3px, 3px); box-shadow: 0 0 0 0 var(--ink-900); }
+
+/* primary — solid ink */
+.exp-btn--primary {
+  background: var(--ink-900);
+  color: var(--white);
+}
+.exp-btn--primary:hover { background: var(--orange-500); color: var(--ink-900); border-color: var(--ink-900); }
+.exp-btn--primary:active { transform: translateY(1px); }
+
+/* secondary — outline */
+.exp-btn--secondary { background: transparent; color: var(--text-strong); }
+.exp-btn--secondary:hover { background: var(--ink-900); color: var(--white); }
+.exp-btn--secondary:active { transform: translateY(1px); }
+
+/* ghost — borderless */
+.exp-btn--ghost { background: transparent; color: var(--text-strong); border-color: transparent; }
+.exp-btn--ghost:hover { background: color-mix(in srgb, var(--ink-900) 8%, transparent); }
+
+.exp-btn:disabled, .exp-btn[aria-disabled="true"] {
+  opacity: .4; cursor: not-allowed; pointer-events: none;
+  box-shadow: none; transform: none;
+}
+.exp-btn--block { display: flex; width: 100%; }
+
+/* ---------- Badge ---------- */
+.exp-badge {
+  font-family: var(--font-mono);
+  font-weight: var(--w-medium);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--ink-900);
+  background: transparent;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+.exp-badge--accent { background: var(--orange-500); border-color: var(--orange-500); color: var(--ink-900); }
+.exp-badge--solid { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); }
+.exp-badge--success { background: var(--green-500); border-color: var(--green-500); color: #fff; }
+.exp-badge--danger { background: var(--red-500); border-color: var(--red-500); color: #fff; }
+.exp-badge--info { background: var(--blue-500); border-color: var(--blue-500); color: #fff; }
+.exp-badge .exp-badge__dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+/* ---------- Mono label (eyebrow) ---------- */
+.exp-label {
+  font-family: var(--font-mono);
+  font-weight: var(--w-medium);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.exp-label__tick { color: var(--orange-500); }
+
+/* ---------- Input ---------- */
+.exp-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.exp-field__label {
+  font-family: var(--font-mono); font-size: var(--fs-caption);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted);
+}
+.exp-input {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-strong);
+  background: var(--surface-raised);
+  border: var(--bw-solid) solid var(--ink-900);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  width: 100%;
+  transition: box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.exp-input::placeholder { color: var(--text-faint); }
+.exp-input:focus { outline: none; box-shadow: var(--shadow-hard-accent); }
+.exp-input:disabled { opacity: .5; cursor: not-allowed; }
+.exp-input--invalid { border-color: var(--red-500); }
+.exp-input--invalid:focus { box-shadow: 4px 4px 0 0 var(--red-500); }
+
+/* ---------- Card ---------- */
+.exp-card {
+  background: var(--surface-raised);
+  border: var(--bw-bold) solid var(--ink-900);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.exp-card--hard { box-shadow: var(--shadow-hard-md); }
+.exp-card--flat { border-color: var(--border-default); border-width: var(--bw-hair); }
+.exp-card--interactive { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); cursor: pointer; }
+.exp-card--interactive:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard-lg); }
+
+/* ---------- Switch ---------- */
+.exp-switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.exp-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.exp-switch__track {
+  width: 46px; height: 26px; border: var(--bw-solid) solid var(--ink-900);
+  border-radius: 999px; background: var(--surface-raised); position: relative;
+  transition: background var(--dur-base) var(--ease-out);
+  flex: none;
+}
+.exp-switch__thumb {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  background: var(--ink-900); border-radius: 999px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.exp-switch input:checked + .exp-switch__track { background: var(--orange-500); }
+.exp-switch input:checked + .exp-switch__track .exp-switch__thumb { transform: translateX(20px); }
+.exp-switch input:focus-visible + .exp-switch__track { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.exp-switch__label { font-family: var(--font-sans); font-size: var(--fs-body-sm); color: var(--text-body); }
+
+/* ---------- Checkbox ---------- */
+.exp-check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.exp-check input { position: absolute; opacity: 0; pointer-events: none; }
+.exp-check__box {
+  width: 22px; height: 22px; border: var(--bw-solid) solid var(--ink-900);
+  border-radius: var(--radius-sm); background: var(--surface-raised);
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.exp-check__box svg { width: 14px; height: 14px; stroke: var(--white); stroke-width: 3.5; opacity: 0; }
+.exp-check input:checked + .exp-check__box { background: var(--orange-500); }
+.exp-check input:checked + .exp-check__box svg { opacity: 1; stroke: var(--ink-900); }
+.exp-check input:focus-visible + .exp-check__box { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.exp-check__label { font-family: var(--font-sans); font-size: var(--fs-body-sm); color: var(--text-body); }

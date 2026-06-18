@@ -1,0 +1,64 @@
+<!-- @dsCard group="Brand" viewport="700x360" name="Логотип — вертикальный lockup" subtitle="Знак + словознак + дескриптор" -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-display);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    padding: 36px;
+    display: flex; gap: 28px; flex-wrap: wrap;
+  }
+  .panel {
+    flex: 1; min-width: 280px;
+    border: var(--bw-bold) solid var(--ink-900);
+    padding: 40px 36px;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    text-align: center;
+  }
+  .panel.dark { background: var(--ink-900); }
+
+  .mark {
+    width: 72px; height: 72px; background: var(--orange-500);
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .mark .g { font-weight: 900; font-size: 44px; color: var(--ink-900); position: relative; letter-spacing: -0.04em; }
+  .mark .g::before { content: "И"; position: absolute; left: -0.30em; top: 0; color: rgba(11,11,12,0.30); }
+
+  .wm {
+    font-weight: var(--w-black); letter-spacing: var(--ls-tighter);
+    text-transform: uppercase; line-height: 1; font-size: 34px;
+    display: inline-flex; align-items: baseline; color: var(--ink-900);
+  }
+  .panel.dark .wm { color: var(--paper-50); }
+  .ii { position: relative; margin-left: 0.34em; z-index: 1; }
+  .ii::before { content: "И"; position: absolute; left: -0.34em; top: -0.05em; color: var(--orange-500); z-index: -1; }
+
+  .desc {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--ink-500);
+  }
+  .panel.dark .desc { color: var(--ink-400); }
+  .rule { width: 32px; height: 3px; background: var(--orange-500); }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="mark"><span class="g">И</span></div>
+    <div class="wm">ЭКСПАНС<span class="ii">И</span>Я</div>
+    <div class="rule"></div>
+    <div class="desc">Frontier&nbsp;AI&nbsp;Lab</div>
+  </div>
+  <div class="panel dark">
+    <div class="mark"><span class="g">И</span></div>
+    <div class="wm">ЭКСПАНС<span class="ii">И</span>Я</div>
+    <div class="rule"></div>
+    <div class="desc">R&amp;D&nbsp;·&nbsp;LAB-02&nbsp;·&nbsp;Москва</div>
+  </div>
+</body>
+</html>

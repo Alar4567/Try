@@ -1,0 +1,110 @@
+<!-- @dsCard group="Brand" viewport="760x720" name="Логотип — латиница" subtitle="EXPANSIA AI · зеркало IA→AI (основной) + вертикальный lockup" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-display);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    padding: 44px 40px 52px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .lab { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-500); }
+  .lab b { color: var(--orange-600); font-weight: 700; }
+
+  .block { display: flex; flex-direction: column; gap: 16px; padding: 0 0 34px; }
+  .block + .block { padding-top: 34px; border-top: 1px solid var(--concrete-200); }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .panel {
+    flex: 1; min-width: 260px; padding: 40px 36px;
+    display: flex; align-items: center; justify-content: center;
+    border: var(--bw-bold, 3px) solid var(--ink-900); min-height: 132px;
+  }
+  .panel.dark { background: var(--ink-900); }
+  .panel.paper { background: var(--paper-50); }
+
+  /* ---- core wordmark + mirror device (concept 01) ---- */
+  .wm {
+    font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase;
+    line-height: 1; white-space: nowrap; display: inline-flex; align-items: baseline;
+    color: var(--ink-900);
+  }
+  .dark .wm { color: var(--paper-50); }
+  .wm .refl { display: inline-block; transform: scaleX(-1); color: var(--orange-500); }
+  .axis { display: inline-block; width: 0.06em; min-width: 2px; align-self: stretch; background: var(--orange-500); margin: 0 0.17em; }
+
+  /* ---- vertical lockup (concept 04) ---- */
+  .stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.9; }
+  .stack .top { font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase; }
+  .stack .bot { font-weight: 900; letter-spacing: 0.5em; text-transform: uppercase; color: var(--orange-500); margin-top: 0.14em; padding-left: 0.5em; }
+  .dark .stack .top { color: var(--paper-50); }
+
+  /* ---- reserve treatments ---- */
+  .pick-a { color: var(--orange-500); }
+  .pick-n {
+    background: linear-gradient(90deg, var(--orange-500) 0 34%, var(--ink-900) 34% 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .n-i { position: relative; }
+  .n-i::before { content: "I"; position: absolute; left: -0.02em; top: 0; color: var(--orange-500); z-index: 2; pointer-events: none; }
+
+  .reserve { display: flex; gap: 24px; flex-wrap: wrap; }
+  .rcol { display: flex; flex-direction: column; gap: 10px; }
+  .rpanel { padding: 24px 28px; border: 1px dashed var(--concrete-300); display: flex; align-items: center; justify-content: center; background: var(--paper-50); }
+</style>
+</head>
+<body>
+
+  <!-- PRIMARY — concept 01: mirror -->
+  <div class="block">
+    <div class="lab"><b>Основной</b> · EXPANSIA AI — «AI» = зеркальное отражение хвоста «IA»</div>
+    <div class="row">
+      <div class="panel paper">
+        <span class="wm" style="font-size:52px">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:52px">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- concept 04: vertical lockup -->
+  <div class="block">
+    <div class="lab">Вертикальный lockup · словознак над разрядкой дескриптора</div>
+    <div class="row">
+      <div class="panel paper">
+        <span class="stack">
+          <span class="top" style="font-size:42px">EXPANSIA</span>
+          <span class="bot" style="font-size:17px">A&nbsp;I&nbsp;&nbsp;L&nbsp;A&nbsp;B</span>
+        </span>
+      </div>
+      <div class="panel dark">
+        <span class="stack">
+          <span class="top" style="font-size:42px">EXPANSIA</span>
+          <span class="bot" style="font-size:17px">A&nbsp;I&nbsp;&nbsp;L&nbsp;A&nbsp;B</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- reserve -->
+  <div class="block">
+    <div class="lab">Глубокий запас · к использованию не основное</div>
+    <div class="reserve">
+      <div class="rcol">
+        <div class="rpanel"><span class="wm" style="font-size:30px">EXP<span class="pick-a">A</span><span class="pick-n">N</span>SE</span></div>
+        <div class="lab" style="letter-spacing:.1em">AI в AN · отрез N 34%</div>
+      </div>
+      <div class="rcol">
+        <div class="rpanel"><span class="wm" style="font-size:30px">EXP<span class="pick-a">A</span><span class="n-i">N</span>SE</span></div>
+        <div class="lab" style="letter-spacing:.1em">слой I на стояке N · вровень</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

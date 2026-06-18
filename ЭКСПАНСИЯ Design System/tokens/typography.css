@@ -1,0 +1,77 @@
+/* ============================================================
+   ЭКСПАНСИЯ — Typography tokens
+   Brutalist scale: large, confident, tight tracking on display.
+   Display/UI = Golos Text. Technical/meta = JetBrains Mono.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --font-display: 'Golos Text', system-ui, sans-serif;
+  --font-sans:    'Golos Text', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Weights ---- */
+  --w-regular: 400;  /* @kind font */
+  --w-medium:  500;  /* @kind font */
+  --w-semibold: 600; /* @kind font */
+  --w-bold:    700;  /* @kind font */
+  --w-extra:   800;  /* @kind font */
+  --w-black:   900;  /* @kind font */
+
+  /* ---- Fluid display sizes (brutalist, large) ---- */
+  --fs-display-xl: clamp(3.5rem, 9vw, 8rem); /* @kind font */
+  --fs-display-l:  clamp(2.75rem, 6vw, 5rem);    /* @kind font */
+  --fs-display-m:  clamp(2.25rem, 4.5vw, 3.5rem);/* @kind font */
+
+  /* ---- Static type scale ---- */
+  --fs-h1: 3rem;      /* 48 */
+  --fs-h2: 2.25rem;   /* 36 */
+  --fs-h3: 1.625rem;  /* 26 */
+  --fs-h4: 1.25rem;   /* 20 */
+  --fs-body-lg: 1.125rem; /* 18 */
+  --fs-body: 1rem;        /* 16 */
+  --fs-body-sm: 0.875rem; /* 14 */
+  --fs-caption: 0.8125rem;/* 13 */
+  --fs-micro: 0.6875rem;  /* 11 — mono labels */
+
+  /* ---- Line heights ---- */
+  --lh-tight: 0.98; /* @kind font */
+  --lh-snug:  1.12;     /* @kind font */
+  --lh-heading: 1.18;   /* @kind font */
+  --lh-body: 1.55;      /* @kind font */
+  --lh-relaxed: 1.7;    /* @kind font */
+
+  /* ---- Letter spacing ---- */
+  --ls-tighter: -0.04em;  /* huge display @kind font */
+  --ls-tight:   -0.02em;  /* headings @kind font */
+  --ls-normal:  0;         /* @kind font */
+  --ls-wide:    0.04em;    /* @kind font */
+  --ls-mono-label: 0.16em; /* uppercase mono eyebrows @kind font */
+}
+
+/* ============================================================
+   TYPE HELPER CLASSES (optional, mirror the tokens)
+   ============================================================ */
+.exp-display {
+  font-family: var(--font-display);
+  font-weight: var(--w-black);
+  font-size: var(--fs-display-l);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tighter);
+  text-transform: uppercase;
+}
+.exp-h1 { font-family: var(--font-display); font-weight: var(--w-extra); font-size: var(--fs-h1); line-height: var(--lh-heading); letter-spacing: var(--ls-tight); }
+.exp-h2 { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--fs-h2); line-height: var(--lh-heading); letter-spacing: var(--ls-tight); }
+.exp-h3 { font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-tight); }
+.exp-body { font-family: var(--font-sans); font-weight: var(--w-regular); font-size: var(--fs-body); line-height: var(--lh-body); }
+.exp-lead { font-family: var(--font-sans); font-weight: var(--w-regular); font-size: var(--fs-body-lg); line-height: var(--lh-relaxed); color: var(--text-body); }
+
+/* The signature technical label — telemetry / eyebrow / metadata */
+.exp-mono-label {
+  font-family: var(--font-mono);
+  font-weight: var(--w-medium);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

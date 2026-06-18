@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Лендинг ЭКСПАНСИЯ" description="Брутальный одноэкранный лендинг фронтир-лаборатории: hero, направления, CTA" -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @keyframes expFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  </style>
+</helmet>
+
+<div style="font-family: var(--font-sans); background: var(--paper-100); color: var(--ink-900); min-height: 100vh;">
+
+  <!-- Nav -->
+  <nav style="display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 clamp(1.25rem, 4vw, 4rem); border-bottom: 2px solid var(--ink-900); position: sticky; top: 0; background: rgba(241,238,230,.9); z-index: 100;">
+    <x-import component-from-global-scope="DesignSystem_952502.Logo" size="26px" hint-size="160px,28px"></x-import>
+    <div style="display: flex; gap: 28px; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-700);">
+      <span>Исследования</span><span>Публикации</span><span>Лаборатория</span>
+    </div>
+    <x-import component-from-global-scope="DesignSystem_952502.Button" variant="accent" size="sm" hint-size="150px,38px">Запросить доступ</x-import>
+  </nav>
+
+  <!-- Hero -->
+  <header style="padding: clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,4rem); border-bottom: 2px solid var(--ink-900); animation: expFade .5s var(--ease-out) both;">
+    <div style="font-family: var(--font-mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-600); margin-bottom: 26px;">▍ Фронтир-лаборатория · путь к AGI</div>
+    <h1 style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: -.04em; line-height: .92; font-size: clamp(3rem,8vw,7rem); margin: 0; max-width: 14ch;">Машины, что понимают мир</h1>
+    <p style="font-size: clamp(1.05rem,1.6vw,1.375rem); line-height: 1.5; color: var(--ink-700); max-width: 54ch; margin: 28px 0 36px;">Исследовательская лаборатория на фронтире мировых моделей, воплощённого интеллекта и вычислительной инженерии. Мы строим системы, которые понимают физический мир — и действуют в нём.</p>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+      <x-import component-from-global-scope="DesignSystem_952502.Button" variant="accent" size="lg" hint-size="200px,52px">Запросить доступ</x-import>
+      <x-import component-from-global-scope="DesignSystem_952502.Button" variant="secondary" size="lg" hint-size="220px,52px">Читать исследование</x-import>
+    </div>
+  </header>
+
+  <!-- Research -->
+  <section style="padding: clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,4rem);">
+    <div style="font-family: var(--font-mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-600); margin-bottom: 16px;">▍ Исследовательская программа</div>
+    <h2 style="font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; font-size: clamp(2rem,4vw,3rem); margin: 0 0 48px; line-height: 1.05;">Три фронтира, одна траектория</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+      <article style="background: var(--white); border: 2px solid var(--ink-900); border-radius: 8px; box-shadow: 5px 5px 0 0 var(--ink-900); padding: 24px; min-height: 240px; display: flex; flex-direction: column;">
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--orange-600); letter-spacing: .1em;">01 / 03</span>
+        <h3 style="font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; margin: 14px 0 10px;">Мировые модели</h3>
+        <p style="color: var(--ink-500); font-size: 14px; line-height: 1.55; margin: 0;">Предсказание, планирование и симуляция физического мира в латентном пространстве.</p>
+      </article>
+      <article style="background: var(--white); border: 2px solid var(--ink-900); border-radius: 8px; box-shadow: 5px 5px 0 0 var(--ink-900); padding: 24px; min-height: 240px; display: flex; flex-direction: column;">
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--orange-600); letter-spacing: .1em;">02 / 03</span>
+        <h3 style="font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; margin: 14px 0 10px;">Воплощённый ИИ</h3>
+        <p style="color: var(--ink-500); font-size: 14px; line-height: 1.55; margin: 0;">Агенты, которые воспринимают, рассуждают и действуют в реальной среде.</p>
+      </article>
+      <article style="background: var(--white); border: 2px solid var(--ink-900); border-radius: 8px; box-shadow: 5px 5px 0 0 var(--ink-900); padding: 24px; min-height: 240px; display: flex; flex-direction: column;">
+        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--orange-600); letter-spacing: .1em;">03 / 03</span>
+        <h3 style="font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; margin: 14px 0 10px;">Вычислительная инженерия</h3>
+        <p style="color: var(--ink-500); font-size: 14px; line-height: 1.55; margin: 0;">Инфраструктура обучения на пределе масштаба и собственные ускорители.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background: var(--orange-500); border-top: 2px solid var(--ink-900); padding: clamp(4rem,9vw,9rem) clamp(1.25rem,4vw,4rem); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+    <h2 style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; font-size: clamp(2rem,5vw,3.5rem); line-height: .95; margin: 0; color: var(--ink-900); max-width: 16ch;">Работайте на фронтире</h2>
+    <x-import component-from-global-scope="DesignSystem_952502.Button" variant="primary" size="lg" hint-size="200px,52px">Открытые позиции</x-import>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

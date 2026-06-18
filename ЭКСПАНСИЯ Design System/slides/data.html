@@ -1,0 +1,33 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Слайд — Данные" subtitle="Тёмная телеметрия со статистикой" -->
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  *{margin:0;box-sizing:border-box}
+  html,body{background:#050506}
+  .slide{width:1280px;height:720px;background:var(--ink-900);color:#fff;position:relative;overflow:hidden;font-family:var(--font-sans);padding:64px 80px;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .lab{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-400)}
+  .eyebrow{font-family:var(--font-mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-500);margin-bottom:16px}
+  h1{font-family:var(--font-display);font-weight:800;letter-spacing:-.025em;line-height:1.02;font-size:48px;max-width:20ch;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:auto}
+  .cell{padding:30px 36px;border-top:1px solid #2e2e34}
+  .cell:nth-child(odd){border-right:1px solid #2e2e34;padding-left:0}
+  .cell:nth-child(even){padding-left:36px}
+  .n{font-family:var(--font-display);font-weight:900;font-size:76px;letter-spacing:-.03em;line-height:1}
+  .n em{font-style:normal;color:var(--orange-500)}
+  .s{font-family:var(--font-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400);margin-top:14px}
+  .foot{position:absolute;bottom:30px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400)}
+</style></head>
+<body>
+<div class="slide">
+  <div class="top"><span class="lab">ЭКСПАНСИЯ</span><span class="lab">Телеметрия · 2026</span></div>
+  <div class="eyebrow">▍ Масштаб лаборатории</div>
+  <h1>Вычисления как исследовательский инструмент</h1>
+  <div class="grid">
+    <div class="cell"><div class="n">48</div><div class="s">Исследователей</div></div>
+    <div class="cell"><div class="n"><em>5K</em></div><div class="s">GPU в кластере</div></div>
+    <div class="cell"><div class="n">12</div><div class="s">Публикаций в год</div></div>
+    <div class="cell"><div class="n">99.98<em>%</em></div><div class="s">Uptime обучения</div></div>
+  </div>
+  <div class="foot"><span>R&amp;D · LAB-02</span><span>09 / 12</span></div>
+</div>
+</body></html>

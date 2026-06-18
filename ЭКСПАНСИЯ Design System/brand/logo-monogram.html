@@ -1,0 +1,73 @@
+<!-- @dsCard group="Brand" viewport="900x230" name="Логотип — монограмма" subtitle="Знак ИИ / AI: фавикон, аватар, угловая марка" -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-display);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    padding: 40px;
+    display: flex; align-items: flex-end; gap: 40px; flex-wrap: wrap;
+  }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lab { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
+
+  /* Filled monogram — orange tile, layered И */
+  .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--orange-500); position: relative; overflow: hidden;
+  }
+  .mark .g {
+    font-weight: 900; color: var(--ink-900); position: relative; letter-spacing: -0.04em;
+  }
+  .mark .g::before {
+    content: attr(data-ch); position: absolute; left: -0.30em; top: 0;
+    color: rgba(11,11,12,0.30);
+  }
+
+  /* Latin AI on orange tile — same layered-echo motif as the main ИИ mark */
+  .mark .gai { font-weight: 900; color: var(--ink-900); position: relative; z-index: 1; letter-spacing: -0.05em; }
+  .mark .gai::before { content: attr(data-ch); position: absolute; left: -0.07em; top: 0.08em; color: rgba(11,11,12,0.24); z-index: -1; }
+
+  /* Outline variant on ink */
+  .mark.ink { background: var(--ink-900); border: 2px solid var(--orange-500); }
+  .mark.ink .g { color: var(--paper-50); }
+  .mark.ink .g::before { color: var(--orange-500); }
+
+  /* Latin monogram: AI, with I in accent */
+  .mark.line { background: transparent; border: 2px solid var(--ink-900); }
+  .ai { font-weight: 900; letter-spacing: -0.04em; color: var(--ink-900); }
+  .ai i { font-style: normal; color: var(--orange-500); }
+</style>
+</head>
+<body>
+  <div class="col">
+    <div class="mark" style="width:120px;height:120px"><span class="g" data-ch="И" style="font-size:72px">И</span></div>
+    <div class="lab">Основная · ИИ</div>
+  </div>
+  <div class="col">
+    <div class="mark" style="width:120px;height:120px"><span class="gai" data-ch="AI" style="font-size:50px">AI</span></div>
+    <div class="lab">Латиница · AI</div>
+  </div>
+  <div class="col">
+    <div class="mark ink" style="width:96px;height:96px"><span class="g" data-ch="И" style="font-size:58px">И</span></div>
+    <div class="lab">На тёмном</div>
+  </div>
+  <div class="col">
+    <div class="mark line" style="width:96px;height:96px"><span class="ai" style="font-size:48px">A<i>I</i></span></div>
+    <div class="lab">Латиница · контур</div>
+  </div>
+  <div class="col">
+    <div class="mark" style="width:56px;height:56px"><span class="g" data-ch="И" style="font-size:34px">И</span></div>
+    <div class="lab">Фавикон 56</div>
+  </div>
+  <div class="col">
+    <div class="mark" style="width:32px;height:32px"><span class="g" data-ch="И" style="font-size:20px">И</span></div>
+    <div class="lab">32</div>
+  </div>
+</body>
+</html>

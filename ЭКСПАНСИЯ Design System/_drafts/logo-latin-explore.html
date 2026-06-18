@@ -1,0 +1,434 @@
+<!-- ЧЕРНОВИК / АРХИВ · НЕ карточка дизайн-системы. Хранится на память.
+     Полный разбор латиницы EXPANSIA AI (концепты 01–11). В чистовик ушли:
+     01 (зеркало), 04 (вертикальный lockup); запас — 09@34%, 10@0.
+     Остальное отклонено. См. brand/logo-latin.html. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-display);
+    background: var(--paper-100);
+    color: var(--ink-900);
+    padding: 48px 44px 64px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  /* ---- scaffolding ---- */
+  .head { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; border-bottom: var(--bw-bold, 3px) solid var(--ink-900); }
+  .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--orange-600); }
+  .head h1 { font-weight: 900; font-size: 34px; letter-spacing: -0.02em; line-height: 1.02; max-width: 22ch; }
+  .head p { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-500); max-width: 64ch; }
+  .head p b { color: var(--ink-900); font-weight: 700; }
+
+  .sec { display: flex; flex-direction: column; gap: 18px; padding: 40px 0; border-bottom: 1px solid var(--concrete-200); }
+  .sec:last-child { border-bottom: 0; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-500); }
+  .tag b { color: var(--orange-600); font-weight: 700; }
+  .num { font-family: var(--font-mono); font-weight: 700; color: var(--ink-900); background: var(--orange-500); padding: 2px 7px; font-size: 10.5px; letter-spacing: .04em; }
+  .note { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; color: var(--ink-500); max-width: 70ch; }
+  .note b { color: var(--ink-900); }
+
+  .stage { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; }
+  .panel {
+    flex: 1; min-width: 320px; padding: 46px 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: var(--bw-bold, 3px) solid var(--ink-900); min-height: 150px;
+  }
+  .panel.dark { background: var(--ink-900); border-color: var(--ink-900); }
+  .panel.paper { background: var(--paper-50); }
+
+  /* ============================================================
+     CORE WORDMARK ENGINE
+     A and I are axially-symmetric glyphs, so the trailing "IA" of
+     EXPANSIA, reflected across a vertical axis, reads as "AI".
+     ============================================================ */
+  .wm {
+    font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase;
+    line-height: 1; white-space: nowrap; display: inline-flex; align-items: baseline;
+    color: var(--ink-900);
+  }
+  .dark .wm { color: var(--paper-50); }
+  .wm .refl { display: inline-block; transform: scaleX(-1); color: var(--orange-500); }
+
+  /* concept 1 — mirror axis line between EXPANSIA and its reflection */
+  .axis { display: inline-block; width: 3px; align-self: stretch; background: var(--orange-500); margin: 0 0.18em; }
+
+  /* concept 2 — readable AI (conceptual mirror, literal letters) */
+  .ai-lit { color: var(--orange-500); margin-left: 0.14em; }
+
+  /* concept 3 — butterfly monogram from IA|AI */
+  .mono {
+    background: var(--orange-500); display: inline-flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; flex: none; gap: 0.02em;
+  }
+  .mono .h { font-weight: 900; color: var(--ink-900); letter-spacing: -0.04em; display: inline-block; }
+  .mono .h.r { transform: scaleX(-1); }
+  .mono.ink { background: var(--ink-900); }
+  .mono.ink .h { color: var(--paper-50); }
+  .mono.ink .h.r { color: var(--orange-500); }
+  .mono.line { background: transparent; border: 2px solid var(--ink-900); }
+  .mono.line .h { color: var(--ink-900); }
+  .mono.line .h.r { color: var(--orange-500); }
+
+  .col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lab { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
+  .dark .lab, .panel.dark + .col .lab { color: var(--ink-400); }
+
+  /* stacked lockup */
+  .stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.9; }
+  .stack .top { font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase; }
+  .stack .bot { font-weight: 900; letter-spacing: 0.5em; text-transform: uppercase; color: var(--orange-500); margin-top: 0.12em; padding-left: 0.5em; }
+  .dark .stack .top { color: var(--paper-50); }
+
+  /* family compare */
+  .fam { display: flex; flex-direction: column; gap: 8px; }
+  .fam .ru { font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase; line-height: 1; }
+  .ru .ii { position: relative; }
+  .ru .ii::before { content: "И"; position: absolute; left: -0.06em; top: -0.02em; color: var(--orange-500); z-index: -1; }
+  .diag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-500); }
+  .diag s { color: var(--orange-600); text-decoration: none; font-weight: 700; }
+
+  .swap { display:inline-block; }
+
+  /* ============================================================
+     LAYERED A/I ECHO — the Latin twin of the doubled-И device.
+     A chosen "A" carries an offset orange "I" echo behind it; the
+     overlap reads as a fused "AI". (.r = echo to the right → A·I,
+     .l = echo to the left → I·A.)
+     ============================================================ */
+  .ai-echo { position: relative; z-index: 1; }
+  .ai-echo::before {
+    content: "I"; position: absolute; top: -0.04em;
+    color: var(--orange-500); z-index: -1; pointer-events: none;
+  }
+  .ai-echo.r::before { right: -0.26em; }
+  .ai-echo.l::before { left: -0.26em; }
+  .ai-echo.r { margin-right: 0.26em; }
+  .ai-echo.l { margin-left: 0.26em; }
+
+  /* ============================================================
+     CONCEPT 09 — "AI" picked out of EXP·AN·SE.
+     The whole A is accented; the LEFT STEM of the N (its built-in
+     vertical "I") is accented via a hard gradient clipped to the
+     glyph. Word still reads EXPANSE; the eye catches AI.
+     ============================================================ */
+  .pick-a { color: var(--orange-500); }
+  .pick-n {
+    background: linear-gradient(90deg, var(--orange-500) 0 var(--cut, 42%), var(--ink-900) var(--cut, 42%) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .dark .pick-n {
+    background: linear-gradient(90deg, var(--orange-500) 0 var(--cut, 42%), var(--paper-50) var(--cut, 42%) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* ============================================================
+     CONCEPT 10 — between 07 and 09.
+     Real AN (word stays readable, like 09), but the "I" is a
+     separate orange glyph layered onto N's left stem with an
+     optional echo offset (the dimensional feel of 07).
+     ============================================================ */
+  .pick-a2 { color: var(--orange-500); }
+  .n-i { position: relative; }
+  .n-i::before {
+    content: "I"; position: absolute; left: -0.02em; top: 0;
+    color: var(--orange-500); z-index: 2; pointer-events: none;
+  }
+  .n-i.echo::before { left: 0.04em; top: 0.05em; }
+  .n-i.echo2::before { left: 0.08em; top: 0.09em; }
+
+  /* ============================================================
+     CONCEPT 11 — tuned: the I sits higher & further left, right on
+     N's stem. Plus A treatments: orange / ink / raised-to-I.
+     ============================================================ */
+  .n-i3 { position: relative; }
+  .n-i3::before {
+    content: "I"; position: absolute; left: -0.12em; top: -0.13em;
+    color: var(--orange-500); z-index: 2; pointer-events: none;
+  }
+  .a-org { color: var(--orange-500); }
+  .a-ink { color: var(--ink-900); }
+  .dark .a-ink { color: var(--paper-50); }
+  .a-up { display: inline-block; transform: translateY(-0.13em); }
+</style>
+</head>
+<body>
+
+  <div class="head">
+    <div class="kicker">Brand · Latin wordmark · Exploration</div>
+    <h1>EXPANSIA&nbsp;AI и зеркало IA·AI</h1>
+    <p>Хвост слова <b>EXPANS·IA</b> заканчивается на <b>IA</b>. Буквы <b>A</b> и <b>I</b> осесимметричны, поэтому отражённое по вертикали «IA» читается как «AI». Дескриптор <b>AI</b> — это буквальное отражение конца слова: бренд раскрывается в свой же ИИ. Ниже — варианты приёма; жду, какое направление довести.</p>
+  </div>
+
+  <!-- 01 — THE REFLECTION -->
+  <div class="sec">
+    <div class="tag"><span class="num">01</span> <b>Отражение</b> · AI = зеркальная копия хвоста IA</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></span>
+      </div>
+    </div>
+    <div class="note"><b>Как это работает:</b> справа стоит тот же слог «IA», отражённый (<code>scaleX(-1)</code>) — глаз читает его как «AI». Оранжевая ось — линия зеркала. Самый «честный» вариант приёма.</div>
+  </div>
+
+  <!-- 02 — READABLE LOCKUP -->
+  <div class="sec">
+    <div class="tag"><span class="num">02</span> <b>Читаемый lockup</b> · ось остаётся, AI набрано прямо</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXPANSIA<span class="axis"></span><span class="ai-lit">AI</span></span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXPANSIA<span class="axis"></span><span class="ai-lit">AI</span></span>
+      </div>
+    </div>
+    <div class="note">Компромисс: «AI» набрано нормально (без отражения) и подсвечено акцентом, а зеркальная ось держит идею симметрии. Лучше работает в мелком размере и навбаре.</div>
+  </div>
+
+  <!-- 03 — BUTTERFLY MONOGRAM -->
+  <div class="sec">
+    <div class="tag"><span class="num">03</span> <b>Монограмма-бабочка</b> · IA‖AI как симметричный знак</div>
+    <div class="stage" style="gap:36px">
+      <div class="col">
+        <div class="mono" style="width:128px;height:128px">
+          <span class="h" style="font-size:60px">IA</span><span class="h r" style="font-size:60px;color:rgba(11,11,12,.32)">IA</span>
+        </div>
+        <div class="lab">Основная · ИИ-бабочка</div>
+      </div>
+      <div class="col">
+        <div class="mono ink" style="width:104px;height:104px">
+          <span class="h" style="font-size:48px">IA</span><span class="h r" style="font-size:48px">IA</span>
+        </div>
+        <div class="lab">На тёмном</div>
+      </div>
+      <div class="col">
+        <div class="mono line" style="width:104px;height:104px">
+          <span class="h" style="font-size:48px">IA</span><span class="h r" style="font-size:48px">IA</span>
+        </div>
+        <div class="lab">Контур</div>
+      </div>
+      <div class="col">
+        <div class="mono" style="width:56px;height:56px">
+          <span class="h" style="font-size:26px">IA</span><span class="h r" style="font-size:26px;color:rgba(11,11,12,.32)">IA</span>
+        </div>
+        <div class="lab">Фавикон 56</div>
+      </div>
+    </div>
+    <div class="note">Знак из четырёх букв <b>I A · A I</b>, сложенных в зеркало — симметричная марка для аватара/фавикона. Эхо-половина приглушена (или акцентна на контуре).</div>
+  </div>
+
+  <!-- 04 — STACKED -->
+  <div class="sec">
+    <div class="tag"><span class="num">04</span> <b>Вертикальный lockup</b> · EXPANSIA над разрядкой AI</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="stack">
+          <span class="top" style="font-size:46px">EXPANSIA</span>
+          <span class="bot" style="font-size:18px">A&nbsp;I&nbsp;&nbsp;L&nbsp;A&nbsp;B</span>
+        </span>
+      </div>
+      <div class="panel dark">
+        <span class="stack">
+          <span class="top" style="font-size:46px">EXPANSIA</span>
+          <span class="bot" style="font-size:18px">A&nbsp;I&nbsp;&nbsp;L&nbsp;A&nbsp;B</span>
+        </span>
+      </div>
+    </div>
+    <div class="note">Когда «AI» нужно как дескриптор, а не часть знака: разрядка под словом. Спокойнее, подходит для визиток и документов.</div>
+  </div>
+
+  <!-- 05 — INLINE / NAVBAR -->
+  <div class="sec">
+    <div class="tag"><span class="num">05</span> <b>Инлайн</b> · навбар, мелкий размер</div>
+    <div class="stage">
+      <div class="panel paper" style="justify-content:flex-start;min-height:auto;padding:26px 30px">
+        <span class="wm" style="font-size:26px">EXPANS<span>IA</span><span class="axis" style="width:2px"></span><span class="refl">IA</span></span>
+      </div>
+      <div class="panel dark" style="justify-content:flex-start;min-height:auto;padding:26px 30px">
+        <span class="wm" style="font-size:26px">EXPANSIA<span class="ai-lit" style="margin-left:.34em">AI</span></span>
+      </div>
+    </div>
+    <div class="note">Слева — приём с отражением в строку; справа — читаемая версия для UI. Зеркало масштабируется до иконочных размеров.</div>
+  </div>
+
+  <!-- 06 — FAMILY -->
+  <div class="sec">
+    <div class="tag"><span class="num">06</span> <b>Семья</b> · кириллица ↔ латиница</div>
+    <div class="stage">
+      <div class="panel paper" style="flex-direction:column;align-items:flex-start;gap:22px">
+        <div class="fam">
+          <div class="ru" style="font-size:42px">ЭКСПАНС<span class="ii">И</span>Я</div>
+          <div class="diag">RU · хвост <s>·ИЯ</s> ↔ EN · хвост <s>·IA</s></div>
+        </div>
+        <div class="fam">
+          <div class="wm" style="font-size:42px">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></div>
+          <div class="diag">EN · <s>IA</s> отражается в <s>AI</s></div>
+        </div>
+      </div>
+      <div class="panel dark" style="flex-direction:column;align-items:flex-start;gap:22px">
+        <div class="fam">
+          <div class="ru" style="font-size:42px;color:var(--paper-50)">ЭКСПАНС<span class="ii">И</span>Я</div>
+        </div>
+        <div class="fam">
+          <div class="wm" style="font-size:42px">EXPANS<span>IA</span><span class="axis"></span><span class="refl">IA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Обе версии завязаны на одном узле: <b>ИЯ</b> в кириллице и <b>IA→AI</b> в латинице. Оранжевый всегда маркирует «второй слой» — ИИ.</div>
+  </div>
+
+  <!-- 07 — EXPANSE · layered A/I echo -->
+  <div class="sec">
+    <div class="tag"><span class="num">07</span> <b>EXPANSE · наслоение A/I</b> · приём двойной «И», но на латинице</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXP<span class="ai-echo r">A</span>NSE</span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXP<span class="ai-echo r">A</span>NSE</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="ai-echo l">A</span>NSE</span></div>
+        <div class="lab">эхо слева · читается I·A</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="ai-echo r">A</span>NSE</span></div>
+        <div class="lab">эхо справа · читается A·I</div>
+      </div>
+    </div>
+    <div class="note">Та же механика, что у кириллической <b>ИИ</b>: буква <b>A</b> в слове несёт оранжевое эхо <b>I</b> со смещением — наложение читается как скрытый <b>AI</b>. Знак самодостаточен, дескриптор «AI» можно не дописывать.</div>
+  </div>
+
+  <!-- 08 — EXPANSIA · layered A/I echo on the final A -->
+  <div class="sec">
+    <div class="tag"><span class="num">08</span> <b>EXPANSIA · наслоение A/I на последней A</b></div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXPANSI<span class="ai-echo r">A</span></span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXPANSI<span class="ai-echo r">A</span></span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXPANSI<span class="ai-echo l">A</span></span></div>
+        <div class="lab">эхо слева</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXPANSI<span class="ai-echo r">A</span></span></div>
+        <div class="lab">эхо справа</div>
+      </div>
+    </div>
+    <div class="note">Последняя <b>A</b> уже стоит после <b>I</b> — её эхо завершает слово сразу двумя слоями <b>…I A→I</b>. Эхо «выходит» за край знака, как раскрытие бренда в ИИ. Самый «концевой» приём для EXPANSIA.</div>
+  </div>
+
+  <!-- 09 — AI picked out of EXP·AN·SE -->
+  <div class="sec">
+    <div class="tag"><span class="num">09</span> <b>EXPANSE · AI внутри AN</b> · A целиком + начало N акцентом</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXP<span class="pick-a">A</span><span class="pick-n">N</span>SE</span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXP<span class="pick-a">A</span><span class="pick-n">N</span>SE</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="pick-a">A</span><span class="pick-n" style="--cut:34%">N</span>SE</span></div>
+        <div class="lab">только стояк N · 34%</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="pick-a">A</span><span class="pick-n" style="--cut:42%">N</span>SE</span></div>
+        <div class="lab">стояк + старт · 42%</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="pick-a">A</span><span class="pick-n" style="--cut:52%">N</span>SE</span></div>
+        <div class="lab">до диагонали · 52%</div>
+      </div>
+    </div>
+    <div class="note"><b>Двойное чтение в одном слове:</b> акцентом подсвечены вся <b>A</b> и левый стояк <b>N</b> (это и есть «I») — глаз выхватывает <b>AI</b>, но слово целиком читается как EXPANSE. Без отражений и эхо — самый «спрятанный» приём. Ползунок отреза N показывает, сколько глифа красить.</div>
+  </div>
+
+  <!-- 10 — between 07 & 09: layered orange I on N's stem -->
+  <div class="sec">
+    <div class="tag"><span class="num">10</span> <b>EXPANSE · слой I на стояке N</b> · среднее между 07 и 09</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXP<span class="pick-a2">A</span><span class="n-i echo">N</span>SE</span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXP<span class="pick-a2">A</span><span class="n-i echo">N</span>SE</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="pick-a2">A</span><span class="n-i">N</span>SE</span></div>
+        <div class="lab">слой вровень · 0</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="pick-a2">A</span><span class="n-i echo">N</span>SE</span></div>
+        <div class="lab">эхо-смещение · мягкое</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="pick-a2">A</span><span class="n-i echo2">N</span>SE</span></div>
+        <div class="lab">эхо-смещение · сильнее</div>
+      </div>
+    </div>
+    <div class="note"><b>Гибрид:</b> буквы остаются реальными — слово читается как EXPANSE (как в 09), но «I» — это отдельный оранжевый глиф, наложенный на стояк N со смещением-эхо (объём из 07). Ноль смещения = чистая подсветка стояка; больше смещения = выразительнее «двойной слой».</div>
+  </div>
+
+  <!-- 11 — tuned I position + A variants -->
+  <div class="sec">
+    <div class="tag"><span class="num">11</span> <b>EXPANSE · доводка</b> · I выше и левее на стояке N + варианты A</div>
+    <div class="stage">
+      <div class="panel paper">
+        <span class="wm" style="font-size:54px">EXP<span class="a-org">A</span><span class="n-i3">N</span>SE</span>
+      </div>
+      <div class="panel dark">
+        <span class="wm" style="font-size:54px">EXP<span class="a-org">A</span><span class="n-i3">N</span>SE</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="a-org">A</span><span class="n-i3">N</span>SE</span></div>
+        <div class="lab">A оранжевая</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="a-ink">A</span><span class="n-i3">N</span>SE</span></div>
+        <div class="lab">A чёрная · акцент = I</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="a-org a-up">A</span><span class="n-i3">N</span>SE</span></div>
+        <div class="lab">A поднята к I</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="col">
+        <div class="panel dark" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="a-ink">A</span><span class="n-i3">N</span>SE</span></div>
+        <div class="lab">A чёрная · тёмный фон</div>
+      </div>
+      <div class="col">
+        <div class="panel dark" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="a-org a-up">A</span><span class="n-i3">N</span>SE</span></div>
+        <div class="lab">A поднята · тёмный фон</div>
+      </div>
+      <div class="col">
+        <div class="panel paper" style="min-height:auto;padding:30px 34px"><span class="wm" style="font-size:38px">EXP<span class="a-ink a-up">A</span><span class="n-i3">N</span>SE</span></div>
+        <div class="lab">A чёрная + поднята</div>
+      </div>
+    </div>
+    <div class="note"><b>Доводка:</b> «I» сдвинут выше и левее — точно на стояк N. Варианты A: <b>оранжевая</b> (AI горит целиком), <b>чёрная</b> (акцент несёт только I — тоньше), <b>поднятая</b> к уровню I (читается как надстрочный AI-индекс). Скажи комбинацию — зафиксирую.</div>
+  </div>
+
+</body>
+</html>

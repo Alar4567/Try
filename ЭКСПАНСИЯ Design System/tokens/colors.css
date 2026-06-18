@@ -1,0 +1,92 @@
+/* ============================================================
+   ЭКСПАНСИЯ — Color tokens
+   Brutalist, high-contrast, near-monochrome with ONE searing accent.
+   Base = engineered ink + warm concrete/paper. Accent = expansion red-orange.
+   Use accent sparingly: it should read as energy / signal, never decoration.
+   ============================================================ */
+
+:root {
+  /* ---- Ink (near-black, primary dark surfaces & text) ---- */
+  --ink-900: #0B0B0C;   /* true brutalist black — dark canvas, headline text */
+  --ink-800: #161618;
+  --ink-700: #232328;
+  --ink-600: #34343B;
+  --ink-500: #565660;   /* muted text on paper */
+  --ink-400: #7C7C86;
+
+  /* ---- Concrete (warm neutral greys) ---- */
+  --concrete-300: #A8A69E;
+  --concrete-200: #C9C6BD;  /* hairline borders on paper */
+  --concrete-100: #DDD9CF;
+
+  /* ---- Paper (warm off-white, premium not stark) ---- */
+  --paper-200: #E9E5DC;
+  --paper-100: #F1EEE6;     /* default light canvas */
+  --paper-50:  #F7F5EF;
+  --white:     #FFFFFF;
+
+  /* ---- Accent: Expansion red-orange (energy / signal) ---- */
+  --orange-700: #B82400;
+  --orange-600: #D62E00;
+  --orange-500: #FF3B00;    /* ★ brand primary accent */
+  --orange-400: #FF5A24;
+  --amber-400:  #FF8A00;    /* secondary energy (gradients, heat) */
+  --orange-100: #FFE3D7;    /* tint surface on paper */
+
+  /* ---- Semantic status (kept distinct from brand accent) ---- */
+  --green-500:  #1F8A4D;
+  --blue-500:   #2D6BFF;
+  --yellow-500: #E8A700;
+  --red-500:    #E5342B;
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in components, not raw scales
+     ============================================================ */
+
+  /* Surfaces */
+  --surface-canvas:    var(--paper-100);
+  --surface-raised:    var(--white);
+  --surface-sunken:    var(--paper-200);
+  --surface-inverse:   var(--ink-900);
+  --surface-accent:    var(--orange-500);
+  --surface-accent-soft: var(--orange-100);
+
+  /* Text */
+  --text-strong:   var(--ink-900);
+  --text-body:     var(--ink-700);
+  --text-muted:    var(--ink-500);
+  --text-faint:    var(--ink-400);
+  --text-inverse:  var(--paper-50);
+  --text-accent:   var(--orange-600);
+  --text-on-accent: var(--white);
+
+  /* Borders / lines (brutalism leans on hard hairlines) */
+  --border-strong: var(--ink-900);
+  --border-default: var(--concrete-200);
+  --border-subtle: var(--concrete-100);
+  --border-accent: var(--orange-500);
+
+  /* Focus ring */
+  --focus-ring: var(--orange-500);
+}
+
+/* ============================================================
+   DARK SURFACE SCOPE — for inverse blocks (hero, footer, slides)
+   Apply class on any container to flip semantic aliases.
+   ============================================================ */
+.exp-dark {
+  --surface-canvas:  var(--ink-900);
+  --surface-raised:  var(--ink-800);
+  --surface-sunken:  #050506;
+  --surface-inverse: var(--paper-50);
+
+  --text-strong:  var(--white);
+  --text-body:    #D7D5CE;
+  --text-muted:   var(--ink-400);
+  --text-faint:   #5A5A63;
+  --text-inverse: var(--ink-900);
+
+  --border-strong: var(--paper-50);
+  --border-default: #2E2E34;
+  --border-subtle: #1F1F23;
+}
